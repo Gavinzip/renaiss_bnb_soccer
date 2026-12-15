@@ -1,19 +1,20 @@
-import defaultPrizeImage from "../assets/match-prize-card.webp";
-import final01 from "../assets/match-prizes/final/final-01.webp";
-import qf01 from "../assets/match-prizes/quarter-final/quarter-01.webp";
-import qf02 from "../assets/match-prizes/quarter-final/quarter-02.webp";
-import qf03 from "../assets/match-prizes/quarter-final/quarter-03.webp";
-import qf04 from "../assets/match-prizes/quarter-final/quarter-04.webp";
-import round16Eevee01 from "../assets/match-prizes/round16/eevee-01.webp";
-import round16Eevee02 from "../assets/match-prizes/round16/eevee-02.webp";
-import round16Eevee03 from "../assets/match-prizes/round16/eevee-03.webp";
-import round16Eevee04 from "../assets/match-prizes/round16/eevee-04.webp";
-import round16Eevee05 from "../assets/match-prizes/round16/eevee-05.webp";
-import round16Eevee06 from "../assets/match-prizes/round16/eevee-06.webp";
-import round16Eevee07 from "../assets/match-prizes/round16/eevee-07.webp";
-import round16SobbleUsBelgium from "../assets/match-prizes/round16/sobble-us-belgium.webp";
-import sf01 from "../assets/match-prizes/semi-final/semi-01.webp";
-import sf02 from "../assets/match-prizes/semi-final/semi-02.webp";
+import { media } from "../../archive";
+const defaultPrizeImage = media("football/src/app/assets/match-prize-card.webp");
+const final01 = media("football/src/app/assets/match-prizes/final/final-01.webp");
+const qf01 = media("football/src/app/assets/match-prizes/quarter-final/quarter-01.webp");
+const qf02 = media("football/src/app/assets/match-prizes/quarter-final/quarter-02.webp");
+const qf03 = media("football/src/app/assets/match-prizes/quarter-final/quarter-03.webp");
+const qf04 = media("football/src/app/assets/match-prizes/quarter-final/quarter-04.webp");
+const round16Eevee01 = media("football/src/app/assets/match-prizes/round16/eevee-01.webp");
+const round16Eevee02 = media("football/src/app/assets/match-prizes/round16/eevee-02.webp");
+const round16Eevee03 = media("football/src/app/assets/match-prizes/round16/eevee-03.webp");
+const round16Eevee04 = media("football/src/app/assets/match-prizes/round16/eevee-04.webp");
+const round16Eevee05 = media("football/src/app/assets/match-prizes/round16/eevee-05.webp");
+const round16Eevee06 = media("football/src/app/assets/match-prizes/round16/eevee-06.webp");
+const round16Eevee07 = media("football/src/app/assets/match-prizes/round16/eevee-07.webp");
+const round16SobbleUsBelgium = media("football/src/app/assets/match-prizes/round16/sobble-us-belgium.webp");
+const sf01 = media("football/src/app/assets/match-prizes/semi-final/semi-01.webp");
+const sf02 = media("football/src/app/assets/match-prizes/semi-final/semi-02.webp");
 
 const ROUND_PRIZE_IMAGES = {
   round16: [

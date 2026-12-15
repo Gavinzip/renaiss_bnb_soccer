@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run contract:compile && vite build",
+    "build": "vite build",
     "test": "hardhat test",
-    "start": "node scripts/production-server.mjs",
+    "start": "vite preview",
     "local:seed": "node scripts/seed-local-round16-demo.mjs",
     "local:seed:test-batch": "SOCCER_TEST_BATCH_DATA_DIR=.local-data/soccer-test-batch node scripts/seed-local-test-batch.mjs",
     "local:sync:production": "SOCCER_RUNTIME_TARGET=local SOCCER_LOCAL_DATA_DIR=.local-data/soccer-production node scripts/sync-production-soccer-data.mjs",
