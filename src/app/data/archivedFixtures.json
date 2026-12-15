@@ -1,0 +1,315 @@
+{
+  "teams": [
+    {
+      "id": "paraguay",
+      "name": "Paraguay",
+      "code": "py"
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "code": "fr"
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "code": "ca"
+    },
+    {
+      "id": "morocco",
+      "name": "Morocco",
+      "code": "ma"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "code": "br"
+    },
+    {
+      "id": "norway",
+      "name": "Norway",
+      "code": "no"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "code": "mx"
+    },
+    {
+      "id": "england",
+      "name": "England",
+      "code": "gb-eng"
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal",
+      "code": "pt"
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "code": "es"
+    },
+    {
+      "id": "united-states",
+      "name": "USA",
+      "code": "us"
+    },
+    {
+      "id": "belgium",
+      "name": "Belgium",
+      "code": "be"
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "code": "ar"
+    },
+    {
+      "id": "egypt",
+      "name": "Egypt",
+      "code": "eg"
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland",
+      "code": "ch"
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia",
+      "code": "co"
+    }
+  ],
+  "matches": [
+    {
+      "id": "M89",
+      "roundId": "round16",
+      "teams": [
+        "paraguay",
+        "france"
+      ],
+      "kickoffAt": "2026-07-04T21:00:00.000Z",
+      "cutoffAt": "2026-07-04T20:00:00.000Z",
+      "venue": "Philadelphia Stadium",
+      "status": "official_final",
+      "score": "0-1",
+      "teamsConfirmed": true,
+      "advancingTeamId": "france"
+    },
+    {
+      "id": "M90",
+      "roundId": "round16",
+      "teams": [
+        "canada",
+        "morocco"
+      ],
+      "kickoffAt": "2026-07-04T17:00:00.000Z",
+      "cutoffAt": "2026-07-04T16:00:00.000Z",
+      "venue": "Houston Stadium",
+      "status": "official_final",
+      "score": "0-3",
+      "teamsConfirmed": true,
+      "advancingTeamId": "morocco"
+    },
+    {
+      "id": "M91",
+      "roundId": "round16",
+      "teams": [
+        "brazil",
+        "norway"
+      ],
+      "kickoffAt": "2026-07-05T20:00:00.000Z",
+      "cutoffAt": "2026-07-05T19:00:00.000Z",
+      "venue": "New York/New Jersey Stadium",
+      "status": "official_final",
+      "score": "1-2",
+      "teamsConfirmed": true,
+      "advancingTeamId": "norway"
+    },
+    {
+      "id": "M92",
+      "roundId": "round16",
+      "teams": [
+        "mexico",
+        "england"
+      ],
+      "kickoffAt": "2026-07-06T01:00:00.000Z",
+      "cutoffAt": "2026-07-06T00:00:00.000Z",
+      "venue": "Mexico City Stadium",
+      "status": "official_final",
+      "score": "2-3",
+      "teamsConfirmed": true,
+      "advancingTeamId": "england"
+    },
+    {
+      "id": "M93",
+      "roundId": "round16",
+      "teams": [
+        "portugal",
+        "spain"
+      ],
+      "kickoffAt": "2026-07-06T19:00:00.000Z",
+      "cutoffAt": "2026-07-06T18:00:00.000Z",
+      "venue": "Dallas Stadium",
+      "status": "official_final",
+      "score": "0-1",
+      "teamsConfirmed": true,
+      "advancingTeamId": "spain"
+    },
+    {
+      "id": "M94",
+      "roundId": "round16",
+      "teams": [
+        "united-states",
+        "belgium"
+      ],
+      "kickoffAt": "2026-07-07T00:00:00.000Z",
+      "cutoffAt": "2026-07-06T23:00:00.000Z",
+      "venue": "Seattle Stadium",
+      "status": "official_final",
+      "score": "1-4",
+      "teamsConfirmed": true,
+      "advancingTeamId": "belgium"
+    },
+    {
+      "id": "M95",
+      "roundId": "round16",
+      "teams": [
+        "argentina",
+        "egypt"
+      ],
+      "kickoffAt": "2026-07-07T16:00:00.000Z",
+      "cutoffAt": "2026-07-07T15:00:00.000Z",
+      "venue": "Atlanta Stadium",
+      "status": "official_final",
+      "score": "3-2",
+      "teamsConfirmed": true,
+      "advancingTeamId": "argentina"
+    },
+    {
+      "id": "M96",
+      "roundId": "round16",
+      "teams": [
+        "switzerland",
+        "colombia"
+      ],
+      "kickoffAt": "2026-07-07T20:00:00.000Z",
+      "cutoffAt": "2026-07-07T19:00:00.000Z",
+      "venue": "BC Place Vancouver",
+      "status": "official_final",
+      "score": "0-0",
+      "teamsConfirmed": true,
+      "advancingTeamId": "switzerland",
+      "penalties": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "M100",
+      "roundId": "quarterFinal",
+      "teams": [
+        "argentina",
+        "switzerland"
+      ],
+      "kickoffAt": "2026-07-12T01:00:00.000Z",
+      "cutoffAt": "2026-07-12T00:00:00.000Z",
+      "venue": "Kansas City Stadium",
+      "status": "official_final",
+      "score": "3-1",
+      "teamsConfirmed": true,
+      "advancingTeamId": "argentina"
+    },
+    {
+      "id": "M97",
+      "roundId": "quarterFinal",
+      "teams": [
+        "france",
+        "morocco"
+      ],
+      "kickoffAt": "2026-07-09T20:00:00.000Z",
+      "cutoffAt": "2026-07-09T19:00:00.000Z",
+      "venue": "Boston Stadium",
+      "status": "official_final",
+      "score": "2-0",
+      "teamsConfirmed": true,
+      "advancingTeamId": "france"
+    },
+    {
+      "id": "M98",
+      "roundId": "quarterFinal",
+      "teams": [
+        "spain",
+        "belgium"
+      ],
+      "kickoffAt": "2026-07-10T19:00:00.000Z",
+      "cutoffAt": "2026-07-10T18:00:00.000Z",
+      "venue": "Los Angeles Stadium",
+      "status": "official_final",
+      "score": "2-1",
+      "teamsConfirmed": true,
+      "advancingTeamId": "spain"
+    },
+    {
+      "id": "M99",
+      "roundId": "quarterFinal",
+      "teams": [
+        "norway",
+        "england"
+      ],
+      "kickoffAt": "2026-07-11T21:00:00.000Z",
+      "cutoffAt": "2026-07-11T20:00:00.000Z",
+      "venue": "Miami Stadium",
+      "status": "official_final",
+      "score": "1-2",
+      "teamsConfirmed": true,
+      "advancingTeamId": "england"
+    },
+    {
+      "id": "M101",
+      "roundId": "semiFinal",
+      "teams": [
+        "france",
+        "spain"
+      ],
+      "kickoffAt": "2026-07-14T19:00:00.000Z",
+      "cutoffAt": "2026-07-14T18:00:00.000Z",
+      "venue": "Dallas Stadium",
+      "status": "official_final",
+      "score": "0-2",
+      "teamsConfirmed": true,
+      "advancingTeamId": "spain"
+    },
+    {
+      "id": "M102",
+      "roundId": "semiFinal",
+      "teams": [
+        "england",
+        "argentina"
+      ],
+      "kickoffAt": "2026-07-15T19:00:00.000Z",
+      "cutoffAt": "2026-07-15T18:00:00.000Z",
+      "venue": "Atlanta Stadium",
+      "status": "official_final",
+      "score": "1-2",
+      "teamsConfirmed": true,
+      "advancingTeamId": "argentina"
+    },
+    {
+      "id": "M104",
+      "roundId": "final",
+      "teams": [
+        "spain",
+        "argentina"
+      ],
+      "kickoffAt": "2026-07-19T19:00:00.000Z",
+      "cutoffAt": "2026-07-19T18:00:00.000Z",
+      "venue": "New York/New Jersey Stadium",
+      "status": "official_final",
+      "score": "1-0",
+      "teamsConfirmed": true,
+      "advancingTeamId": "spain"
+    }
+  ]
+}

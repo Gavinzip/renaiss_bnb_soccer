@@ -8,7 +8,8 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import trophyImage from "../../assets/championship-trophy-renaiss-mark.webp";
+import { media } from "../../../archive";
+const trophyImage = media("football/src/app/assets/championship-trophy-renaiss-mark.webp");
 import { formatNumber } from "../../data/ticketMath";
 import { preloadImage } from "../../utils/preloadAssets";
 import { useBorderGlow } from "../BorderGlow";
@@ -42,14 +43,6 @@ const pairAccentColors = [
 
 export function preloadTournamentArenaAssets() {
   return preloadImage(trophyImage);
-}
-
-function displayPoolForMatch(match, teamsById) {
-  const teams = match?.teams?.map((teamId) => teamsById.get(teamId)).filter(Boolean) ?? [];
-  const voteSignal = getMatchVoteTotal(match, teams);
-  if (match?.realtimePreview) return voteSignal;
-  if ((match?.poolEntries ?? 0) > 0) return match.poolEntries;
-  return Math.max(4200, Math.round(voteSignal * 0.082));
 }
 
 function matchDisplayCode(match) {
@@ -459,7 +452,9 @@ function ArenaTeamCard({ match, team, side, allocation, selected, onPickTeam, co
       : voteableStatuses.has(match.status)
         ? Plus
         : LockKeyhole;
-  const teamMetric = liveQualification ? "" : compactVotes(getMatchTeamVotes(match, team));
+  const sideIndex = match.teams.indexOf(team.id);
+  const goals = match.score.split("-")[sideIndex];
+  const teamMetric = match.penalties ? goals + " (" + match.penalties[sideIndex] + ")" : goals;
   const borderGlowHandlers = useBorderGlow({ edgeSensitivity: 30 });
 
   return (
@@ -692,16 +687,12 @@ function ArenaDetailPanel({
 
   const leftVotes = getMatchTeamVotes(detailMatch, leftTeam);
   const rightVotes = getMatchTeamVotes(detailMatch, rightTeam);
-  const displayPool = displayPoolForMatch(detailMatch, teamsById);
   const totalVotes = leftVotes + rightVotes;
   const leftShare = totalVotes > 0 ? Math.round((leftVotes / totalVotes) * 100) : 0;
   const rightShare = totalVotes > 0 ? 100 - leftShare : 0;
   const isRealtimePreview = Boolean(detailMatch.realtimePreview || leftTeam.liveQualification || rightTeam.liveQualification);
   const hasVoteShare = totalVotes > 0;
   const sharePosition = hasVoteShare ? leftShare : 50;
-  const matchVoterCount = Math.max(0, Math.floor(Number(detailMatch.voterCount) || 0));
-  const displayedVoters = matchVoterCount || (isRealtimePreview ? 0 : Math.max(4, Math.round(displayPool / 45)));
-  const displayedTotalVotes = Math.max(displayPool, allocation?.tickets ?? 0, totalVotes);
   const detailTitle = t("schedule.teamVoteDetails");
   const detailStatus = detailMatch.awaitingOfficialResult
     ? t("vote.phasePendingResult")
@@ -734,11 +725,11 @@ function ArenaDetailPanel({
       <dl>
         <div>
           <dt>{t("schedule.totalVotes")}</dt>
-          <dd>{formatNumber(displayedTotalVotes)}</dd>
+          <dd>—</dd>
         </div>
         <div>
           <dt>{t("schedule.independentVoters")}</dt>
-          <dd>{formatNumber(displayedVoters)}</dd>
+          <dd>—</dd>
         </div>
       </dl>
       <section
@@ -831,7 +822,7 @@ export function TournamentArena({
   const splitIndex = Math.ceil(roundMatches.length / 2);
   const leftMatches = isFinalRound ? roundMatches : roundMatches.slice(0, splitIndex);
   const rightMatches = isFinalRound ? roundMatches : roundMatches.slice(splitIndex);
-  const nextCutoff = roundMatches.find((match) => voteableStatuses.has(match.status)) ?? roundMatches[0];
+  const nextCutoff = roundMatches.find((match) => voteableStatuses.has(match.status));
 
   useEffect(() => {
     setDetail(null);

@@ -714,7 +714,7 @@ export const koLocale = {
       },
       "matchPrizeListAria": "{round} 그룹 경기 투표 레인",
       "matchPrizeListTitle": "{round} 경기 투표",
-      "matchPrizeListBody": "각 행은 하나의 경기입니다. 팀을 선택한 뒤 사이드 패널에서 티켓을 제출하세요.",
+      "matchPrizeListBody": "팀을 선택해 경기를 다시 확인하세요. 투표가 종료되었습니다.",
       "matchPrizePerMatch": "{amount} / 경기",
       "matchPrizeMissing": "상품 미설정",
       "matchRailAria": "현재 라운드 경기",

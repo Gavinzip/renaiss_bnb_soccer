@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { I18nProvider } from './i18n/I18nProvider';
 import { useCampaignCopy } from './i18n/useCampaignCopy';
@@ -9,10 +9,12 @@ import { LanguageSwitch, ViewMenu } from './components/control-room/ArchiveNav';
 import { roundDefinitions } from './data/worldCupCampaign';
 import { media, results } from '../archive';
 
-const views = [{ id: 'home' }, { id: 'winners' }];
+import { matches } from './data/archivedFixtures.json';
+const ArchiveMatches = lazy(() => import('./ArchiveMatches'));
+
+const views = ['home', 'schedule', 'vote', 'winners'].map(id => ({ id }));
 const rounds = roundDefinitions.filter(round => results.roundSnapshots.some(item => item.roundId === round.id));
-const matches = results.winners.map(({ matchId, roundId }) => ({ id: matchId, roundId }));
-const currentView = () => location.hash === '#winners' ? 'winners' : 'home';
+const currentView = () => views.find(item => '#' + item.id === location.hash)?.id ?? 'home';
 
 function Archive() {
   const { t, roundLabel } = useCampaignCopy();
@@ -49,6 +51,10 @@ function Archive() {
       <section className={view === 'home' ? 'room-shell is-home' : 'room-shell'} id="top">
         {view === 'home' ? (
           <HomeRoom activeRound={rounds.at(-1)} matches={matches} rounds={rounds} onSelectView={select} />
+        ) : view === 'schedule' || view === 'vote' ? (
+          <Suspense fallback={<p role="status">{t('common.loadingCampaign')}</p>}>
+            <ArchiveMatches view={view} rounds={rounds} />
+          </Suspense>
         ) : (
           <WinnersRoom activeRoundId={round} rounds={rounds} matches={matches} winnerRevealData={results}>
             <nav className="archive-rounds" aria-label={t('common.round')}>

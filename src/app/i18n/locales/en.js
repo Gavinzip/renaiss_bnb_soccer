@@ -714,7 +714,7 @@ export const enLocale = {
       },
       "matchPrizeListAria": "{round} grouped match voting lanes",
       "matchPrizeListTitle": "{round} match voting",
-      "matchPrizeListBody": "Each row is one match. Pick a team, then submit tickets from the side panel.",
+      "matchPrizeListBody": "Select a team to revisit the match. Voting has closed.",
       "matchPrizePerMatch": "{amount} / match",
       "matchPrizeMissing": "Prize unset",
       "matchRailAria": "Active-round matches",

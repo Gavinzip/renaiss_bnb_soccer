@@ -20,9 +20,9 @@ import { GlareHover } from "../GlareHover";
 import { Magnet } from "../Magnet";
 import { useCampaignCopy } from "../../i18n/useCampaignCopy";
 import { MatchPrizeList } from "./MatchPrizeList";
-import ticketIcon from "../../assets/ticket-icon-inverted.png";
+const ticketIcon = "https://pub-7230fa99c50e44e9b241e47cac526165.r2.dev/archive/2026-v1/ticket.png";
 
-const ticketStoreUrl = "https://www.renaiss.xyz/gacha/omega";
+
 const voteableStatuses = new Set(["open", "closing_soon"]);
 const matchPhaseOrder = {
   official_final: 0,
@@ -320,21 +320,6 @@ function TicketAllocationPanel({
     onSetTicketAmount(clampTicketAmount(value, maxTickets));
   }
 
-  const ctaBlockedByEligibility = voteActionBlocked && !hasNoRemainingTickets;
-  const ctaClassName = [
-    "vote-allocation-panel__cta",
-    ctaBlockedByEligibility ? "is-eligibility-action" : "",
-  ].filter(Boolean).join(" ");
-  const ctaIcon = ctaBlockedByEligibility
-    ? <ShieldCheck size={17} strokeWidth={2.35} />
-    : canSubmit
-      ? <Send size={17} strokeWidth={2.35} />
-      : <LockKeyhole size={17} strokeWidth={2.35} />;
-  const ctaLabel = ctaBlockedByEligibility
-    ? t("xFollowGate.verifyEligibility")
-    : t("vote.submitPreviewVote");
-  const ctaDisabled = ctaBlockedByEligibility ? !onRequestVoteEligibility : !canSubmit;
-
   return (
     <aside className={voteActionBlocked ? "vote-allocation-panel is-action-blocked" : "vote-allocation-panel"} aria-label={t("vote.votePanelTitle")}>
       <header>
@@ -368,11 +353,11 @@ function TicketAllocationPanel({
       <section className="vote-allocation-status">
         <output>
           <span>{t("common.ticketsLeft")}</span>
-          <strong>{formatNumber(remainingRoundTickets)}</strong>
+          <strong>—</strong>
         </output>
         <output>
           <span>{t("vote.previewUsed")}</span>
-          <strong>{formatNumber(usedRoundTickets)}</strong>
+          <strong>—</strong>
         </output>
         <output>
           <span>{t("common.status")}</span>
@@ -419,43 +404,15 @@ function TicketAllocationPanel({
         onChange={handleSetTicketAmount}
       />
 
-      {hasNoRemainingTickets ? (
-        <Magnet
-          as="a"
-          className="vote-allocation-panel__cta is-ticket-store-link"
-          href={ticketStoreUrl}
-          strength={44}
-        >
-          <span className="vote-allocation-panel__cta-content">
-            <Ticket size={17} strokeWidth={2.35} />
-            <span>{t("vote.getMoreTickets")}</span>
-          </span>
-        </Magnet>
-      ) : (
-        <Magnet
-          as="button"
-          className={ctaClassName}
-          type="button"
-          strength={44}
-          disabled={ctaDisabled}
-          onClick={ctaBlockedByEligibility
-            ? onRequestVoteEligibility
-            : () => onConfirmPreviewVote(boundedTicketAmount, {
-              matchId: selectedMatch?.id || "",
-              teamId: selectedTeam?.id || "",
-            })}
-        >
-          <span className="vote-allocation-panel__cta-content">
-            {ctaIcon}
-            <span>{ctaLabel}</span>
-          </span>
-        </Magnet>
-      )}
+      <button type="button" className="vote-allocation-panel__cta" disabled>
+        <span className="vote-allocation-panel__cta-content"><LockKeyhole size={17} />{voteActionBlockReason}</span>
+      </button>
     </aside>
   );
 }
 
 function MobileTicketDock({
+  voteActionBlockReason,
   selectedMatch,
   selectedTeam,
   ticketAmount,
@@ -488,33 +445,6 @@ function MobileTicketDock({
   function handleSetTicketAmount(value) {
     onSetTicketAmount(clampTicketAmount(value, maxTickets));
   }
-
-  const Action = hasNoRemainingTickets ? "a" : "button";
-  const actionProps = hasNoRemainingTickets
-    ? { href: ticketStoreUrl }
-    : voteActionBlocked
-      ? {
-        type: "button",
-        disabled: !onRequestVoteEligibility,
-        onClick: onRequestVoteEligibility,
-      }
-    : {
-      type: "button",
-      disabled: !canSubmit,
-      onClick: () => onConfirmPreviewVote(boundedTicketAmount, {
-        matchId: selectedMatch?.id || "",
-        teamId: selectedTeam?.id || "",
-      }),
-    };
-  const ctaLabel = hasNoRemainingTickets
-    ? t("vote.getMoreTickets")
-    : voteActionBlocked
-      ? t("xFollowGate.verifyEligibility")
-      : t("vote.mobilePreviewCta");
-  const ctaClassName = [
-    "mobile-vote-dock__cta",
-    voteActionBlocked && !hasNoRemainingTickets ? "is-eligibility-action" : "",
-  ].filter(Boolean).join(" ");
 
   return (
     <aside className={selectedTeam ? "mobile-vote-dock has-team" : "mobile-vote-dock"} aria-label={t("vote.mobileQuickAllocation")}>
@@ -574,67 +504,7 @@ function MobileTicketDock({
         onChange={handleSetTicketAmount}
       />
 
-      <Action className={ctaClassName} {...actionProps}>
-        {voteActionBlocked && !hasNoRemainingTickets ? <ShieldCheck size={15} strokeWidth={2.35} /> : null}
-        <span>{ctaLabel}</span>
-      </Action>
-    </aside>
-  );
-}
-
-function VoteWalletPanel({
-  ledger,
-  ledgerIssue,
-  previewVoteIssue,
-  selectedWallet,
-  authSession,
-  authEndpointReady,
-  onSelectWallet,
-  onRequestLogin,
-  copy,
-}) {
-  const { t } = copy;
-  const authWalletLinked = Boolean(authSession?.walletAddress);
-  const authActionable = authEndpointReady && !authSession?.authenticated;
-  const VoteWalletAuth = authActionable ? "button" : "div";
-
-  return (
-    <aside className="vote-wallet-panel vote-wallet-panel--compact" aria-label={authEndpointReady ? t("auth.accountAria") : t("vote.previewWallet")}>
-      <header>
-        <span>
-          <WalletCards size={15} strokeWidth={2.25} />
-          {authEndpointReady ? t("auth.account") : t("vote.previewWallet")}
-        </span>
-        {authEndpointReady ? (
-          <VoteWalletAuth
-            className={authActionable ? "vote-wallet-panel__auth" : "vote-wallet-panel__auth is-static"}
-            {...(authActionable ? { type: "button", onClick: onRequestLogin } : {})}
-          >
-            <strong>{authWalletLinked ? compactAddress(authSession.walletAddress) : authSession?.authenticated ? t("auth.walletUnlinked") : t("auth.loginCta")}</strong>
-            <small>{authWalletLinked ? t("auth.linked") : t("auth.loginDetail")}</small>
-          </VoteWalletAuth>
-        ) : (
-          <select value={selectedWallet} onChange={(event) => onSelectWallet(event.target.value)} aria-label={t("vote.selectPreviewWallet")}>
-            {ledger.leaderboardEntries.map((entry) => (
-              <option key={entry.userAddress} value={entry.userAddress}>
-                #{entry.rank} {compactAddress(entry.userAddress)} · {formatNumber(entry.finalTickets)}
-              </option>
-            ))}
-          </select>
-        )}
-      </header>
-      {ledgerIssue ? (
-        <p className="vote-issue">
-          <AlertTriangle size={16} strokeWidth={2.35} />
-          {ledgerIssue}
-        </p>
-      ) : null}
-      {previewVoteIssue ? (
-        <p className="vote-issue">
-          <AlertTriangle size={16} strokeWidth={2.35} />
-          {previewVoteIssue}
-        </p>
-      ) : null}
+      <button className="mobile-vote-dock__cta" type="button" disabled>{voteActionBlockReason}</button>
     </aside>
   );
 }
@@ -651,10 +521,10 @@ export function VoteRoom({
   selectedMatch,
   selectedTeamId,
   ticketAmount,
-  remainingRoundTickets,
+  remainingRoundTickets = 0,
   roundTicketBreakdown,
   usedRoundTickets,
-  roundAllocations,
+  roundAllocations = [],
   roundVoteOutcomes = [],
   roundOutcomeSummary,
   previewVoteIssue = "",
@@ -754,13 +624,13 @@ export function VoteRoom({
             </output>
             <output className="is-user-tickets">
               <span>{t("vote.stageSummaryYourTickets")}</span>
-              <strong>{formatNumber(userTotalTickets)}</strong>
-              <small>{t("vote.stageSummaryWalletHint")}</small>
+              <strong>—</strong>
+              <small>{voteActionBlockReason}</small>
             </output>
             <output className="is-remaining">
               <span>{t("vote.stageSummaryRemainingTickets")}</span>
-              <strong>{formatNumber(remainingRoundTickets)}</strong>
-              <small>{t("vote.stageSummaryUsedTickets", { tickets: formatNumber(usedRoundTickets) })}</small>
+              <strong>—</strong>
+              <small>{voteActionBlockReason}</small>
             </output>
           </section>
         </div>
@@ -771,6 +641,7 @@ export function VoteRoom({
           <MatchPrizeList
             activeRound={activeRound}
             matches={roundMatches}
+            prizeOrder={matches}
             teamsById={teamsById}
             selectedMatchId={selectedRoundMatch?.id}
             selectedTeamId={selectedTeamId}
@@ -800,21 +671,11 @@ export function VoteRoom({
             copy={copy}
           />
 
-          <VoteWalletPanel
-            ledger={ledger}
-            ledgerIssue={ledgerIssue}
-            previewVoteIssue={previewVoteIssue}
-            selectedWallet={selectedWallet}
-            authSession={authSession}
-            authEndpointReady={authEndpointReady}
-            onSelectWallet={onSelectWallet}
-            onRequestLogin={onRequestLogin}
-            copy={copy}
-          />
         </GlareHover>
       </section>
 
       <MobileTicketDock
+        voteActionBlockReason={voteActionBlockReason}
         selectedMatch={selectedRoundMatch}
         selectedTeam={selectedTeam}
         ticketAmount={ticketAmount}
