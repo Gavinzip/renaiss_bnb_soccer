@@ -323,19 +323,19 @@ export function HomeRoom({
                   <button
                     className="hero-action hero-action--primary renaiss-metal-button is-light"
                     type="button"
-                    onClick={() => onSelectView("winners")}
+                    onClick={() => onSelectView("vote")}
                   >
                     <Ticket size={18} strokeWidth={2.2} />
-                    {t("nav.winners")}
+                    {t("nav.vote")}
                     <ArrowRight size={17} strokeWidth={2.2} />
                   </button>
                 </Magnet>
               </li>
               <li>
                 <Magnet>
-                  <button className="hero-action hero-action--ghost renaiss-metal-button" type="button" onClick={() => homeRoomRef.current.querySelector(".home-rules-panel").scrollIntoView()}>
+                  <button className="hero-action hero-action--ghost renaiss-metal-button" type="button" onClick={() => onSelectView("schedule")}>
                     <Clock3 size={18} strokeWidth={2.2} />
-                    {t("nav.rules")}
+                    {t("nav.schedule")}
                   </button>
                 </Magnet>
               </li>

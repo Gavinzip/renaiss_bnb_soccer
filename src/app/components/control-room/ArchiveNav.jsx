@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { ChevronDown, Home, Medal } from 'lucide-react';
+import { CalendarClock, Vote, ChevronDown, Home, Medal } from 'lucide-react';
 import { Magnet } from '../Magnet';
 import { useCampaignCopy } from '../../i18n/useCampaignCopy';
 
-const viewIcons = { home: Home, winners: Medal };
+const viewIcons = { home: Home, schedule: CalendarClock, vote: Vote, winners: Medal };
 export function ViewMenu({ activeViewId, id, onSelectView, t, views, winnersAlert = false }) {
   const activeIndex = Math.max(0, views.findIndex((view) => view.id === activeViewId));
 

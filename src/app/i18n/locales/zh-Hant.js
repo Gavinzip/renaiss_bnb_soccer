@@ -714,7 +714,7 @@ export const zhHantLocale = {
       },
       "matchPrizeListAria": "{round} 分場投票列表",
       "matchPrizeListTitle": "{round} 分場投票",
-      "matchPrizeListBody": "每一列是一場比賽，選隊伍後用右側送出票數。",
+      "matchPrizeListBody": "選擇隊伍可回顧對戰，投票已結束。",
       "matchPrizePerMatch": "{amount} / 場",
       "matchPrizeMissing": "獎金未設定",
       "matchRailAria": "目前輪次賽事",

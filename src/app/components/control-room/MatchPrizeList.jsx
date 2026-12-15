@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { Fragment, useEffect, useRef } from "react";
 import { isUnrevealedPrizePreviewMatch } from "../../data/matchReveal";
-import { getMatchPrizeImage } from "../../data/matchPrizeImages";
+import { getMatchPrizeImageFromList } from "../../data/matchPrizeImages";
 import { sameMatchId } from "../../data/matchIds.js";
 import { getMatchTeamVotes } from "../../data/matchVotes.js";
 import { estimateMultiPrizeChance, formatNumber } from "../../data/ticketMath";
@@ -108,6 +108,7 @@ function getScrollInsetTop(element) {
 export function MatchPrizeList({
   activeRound,
   matches,
+  prizeOrder,
   teamsById,
   selectedMatchId,
   selectedTeamId,
@@ -161,7 +162,7 @@ export function MatchPrizeList({
             ? matchStatusCompact(match.status)
             : statusText;
           const MatchIcon = phase.icon;
-          const prizeImage = getMatchPrizeImage(match, matchIndex);
+          const prizeImage = getMatchPrizeImageFromList(match, prizeOrder);
 
           return (
             <li
@@ -224,7 +225,7 @@ export function MatchPrizeList({
                   </Fragment>
                 )) : teams.map((team, teamIndex) => {
                   const allocation = getTeamAllocation(roundAllocations, match.id, team.id);
-                  const canPickTeam = canPickMatch;
+                  const canPickTeam = !teamsHidden;
                   const isSelectedTeam = selected && selectedTeamId === team.id;
                   const isAllocatedTeam = Boolean(allocation);
                   const isWinner = match.advancingTeamId === team.id;
