@@ -33978,3 +33978,23 @@ body {
     background: rgba(10, 12, 12, 0.98);
   }
 }
+
+.archive-rounds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.archive-rounds button {
+  min-height: 44px;
+  border: 1px solid #ffffff50;
+  border-radius: 22px;
+  color: white;
+  background: #111a;
+  font: inherit;
+  font-size: clamp(11px, 1vw, 14px);
+  cursor: pointer;
+}
+.archive-rounds button[aria-pressed=true] {
+  background: #f5f6f1;
+  color: #161614;
+}

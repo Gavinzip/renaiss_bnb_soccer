@@ -1,3 +1,4 @@
+import { media } from "../../../archive";
 import {
   Award,
   ChevronDown,
@@ -14,7 +15,7 @@ import {
   Ticket,
 } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import revealBackdrop from "../../assets/championship-trophy-renaiss-mark.webp";
+const revealBackdrop = media("football/src/app/assets/championship-trophy-renaiss-mark.webp");
 import { getMatchPrizeImageByMatchId, preloadRoundPrizeImages } from "../../data/matchPrizeImages";
 import { canonicalMatchId } from "../../data/matchIds.js";
 import { compactAddress, formatNumber } from "../../data/ticketMath";
@@ -34,11 +35,6 @@ const FALLBACK_ROUND_ORDER = [
   "semiFinal",
   "final",
 ];
-const LazyDrawOperatorWallet = lazy(() =>
-  import("./DrawRoom").then((module) => ({
-    default: module.DrawOperatorWallet,
-  }))
-);
 const WINNER_ROUND_LABEL_KEYS = {
   round32: "winnerReveal.roundGroupRound32",
   round16: "winnerReveal.roundGroupRound16",
@@ -150,12 +146,6 @@ function transactionHref(hash, chainId) {
   return txHash ? `${bscScanBase(chainId)}/tx/${txHash}` : "";
 }
 
-function localApiEndpoint(path) {
-  const apiOrigin = String(import.meta.env.VITE_LOCAL_API_ORIGIN || "").replace(/\/$/, "");
-  if (!apiOrigin || import.meta.env.PROD) return path;
-  return `${apiOrigin}${path}`;
-}
-
 function transactionStepLabel(step, t) {
   const key = `winnerReveal.onChainProofStep.${step || "transaction"}`;
   const label = t(key);
@@ -231,7 +221,7 @@ function buildRoundProofSummary({ winnerRevealData, selectedRound, selectedActiv
   ).trim();
   const proofDownloadUrl = String(proof.ledgerDownloadUrl || "").trim();
   const ledgerDownloadHref = proof.ledgerDownloadAvailable === true && /^[A-Za-z0-9_-]+$/.test(drawRoundId)
-    ? localApiEndpoint(proofDownloadUrl || `/match-draw-ledgers/${encodeURIComponent(drawRoundId)}.json`)
+    ? proofDownloadUrl
     : "";
   const roundTransactions = (Array.isArray(proof.roundTransactions) && proof.roundTransactions.length
     ? proof.roundTransactions
@@ -498,159 +488,8 @@ function WinnerOnChainProof({ winnerRevealData, selectedRound, selectedActiveWin
   );
 }
 
-function WinnersFinalDrawControl({
-  activeDraw,
-  canSwitchNetwork,
-  hasOfficialResult,
-  onPresentationPreview,
-  onPresentationReset,
-}) {
-  const { t } = useCampaignCopy();
-  const [open, setOpen] = useState(false);
-  const [hasOpened, setHasOpened] = useState(false);
-  const [executionMode, setExecutionMode] = useState("mainnet");
-  const [simulationPhase, setSimulationPhase] = useState("idle");
-  const openFrameRef = useRef(0);
-
-  const handleSimulationPhaseChange = useCallback((phase) => {
-    setSimulationPhase(phase);
-    if (phase === "complete") onPresentationPreview?.("simulation", { scroll: false });
-    if (phase === "idle") onPresentationReset?.();
-  }, [onPresentationPreview, onPresentationReset]);
-
-  const handlePresentationReady = useCallback((mode) => {
-    onPresentationPreview?.(mode, {
-      scroll: mode !== "simulation",
-      waitForRefresh: mode !== "simulation",
-    });
-  }, [onPresentationPreview]);
-
-  const handleExecutionModeChange = useCallback((mode) => {
-    setExecutionMode(normalizeDrawExecutionMode(mode));
-    setSimulationPhase("idle");
-    onPresentationReset?.();
-  }, [onPresentationReset]);
-
-  useEffect(() => {
-    if (isOfficialDrawMode && executionMode !== "mainnet") {
-      setExecutionMode("mainnet");
-      setSimulationPhase("idle");
-    }
-  }, [executionMode]);
-
-  const handleOpenChange = useCallback(() => {
-    if (open) {
-      window.cancelAnimationFrame(openFrameRef.current);
-      setOpen(false);
-      return;
-    }
-
-    setHasOpened(true);
-    window.cancelAnimationFrame(openFrameRef.current);
-    openFrameRef.current = window.requestAnimationFrame(() => setOpen(true));
-  }, [open]);
-
-  useEffect(() => () => window.cancelAnimationFrame(openFrameRef.current), []);
-
-  if (!activeDraw) return null;
-
-  const modeLabel =
-    executionMode === "sandbox"
-      ? t("draw.operatorModeSandbox")
-      : executionMode === "simulation"
-      ? simulationPhase === "complete"
-        ? t("draw.operatorSimulationStatusComplete")
-        : simulationPhase === "mixing" || simulationPhase === "revealing"
-        ? t("draw.operatorSimulationStatusRunning")
-        : t("draw.operatorModeSimulation")
-      : t("draw.operatorModeMainnet");
-  const presentationPreviewDisabled = executionMode === "sandbox" || (executionMode !== "simulation" && !hasOfficialResult);
-  const pendingNetworkLabel = t("winnerReveal.networkMainnetShort");
-
-  return (
-    <section
-      className={`${
-        open ? "winner-final-draw is-open" : "winner-final-draw"
-      } is-mode-${executionMode}`}
-      aria-label={t("winnerReveal.finalDrawAria")}
-    >
-      <header className="winner-final-draw__head">
-        <span className="winner-final-draw__copy">
-          <strong>{t("winnerReveal.finalDrawEyebrow")}</strong>
-        </span>
-        <span className="winner-final-draw__controls">
-          <span
-            className="winner-final-draw__mode"
-            aria-label={t("draw.operatorModeCurrent")}
-          >
-            {executionMode === "simulation" ? (
-              <Dices size={15} strokeWidth={2.15} />
-            ) : (
-              <Network size={15} strokeWidth={2.15} />
-            )}
-            <span>
-              <small>{t("draw.operatorModeCurrent")}</small>
-              <strong>{modeLabel}</strong>
-            </span>
-          </span>
-          {executionMode !== "sandbox" ? (
-            <button
-              type="button"
-              className="winner-final-draw__preview"
-              disabled={presentationPreviewDisabled}
-              onClick={() => onPresentationPreview?.(executionMode, { scroll: true })}
-            >
-              <Eye size={16} strokeWidth={2.25} />
-              {presentationPreviewDisabled
-                ? t("winnerReveal.finalPresentationPending", { network: pendingNetworkLabel })
-                : t("winnerReveal.finalPresentationPreviewButton")}
-            </button>
-          ) : null}
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={handleOpenChange}
-          >
-            <Award size={16} strokeWidth={2.35} />
-            {open
-              ? t("winnerReveal.finalDrawClose")
-              : t("winnerReveal.finalDrawOpen")}
-            <ChevronDown size={15} strokeWidth={2.35} aria-hidden="true" />
-          </button>
-        </span>
-      </header>
-      {hasOpened ? (
-        <div
-          className="winner-final-draw__panel-shell"
-          aria-hidden={!open}
-          inert={open ? undefined : ""}
-        >
-          <div className="winner-final-draw__panel">
-            <Suspense
-              fallback={
-                <p className="winner-final-draw__loading">
-                  {t("winnerReveal.finalDrawLoading")}
-                </p>
-              }
-            >
-              <LazyDrawOperatorWallet
-                activeDraw={activeDraw}
-                t={t}
-                canSwitchNetwork={canSwitchNetwork}
-                executionMode={executionMode}
-                onExecutionModeChange={handleExecutionModeChange}
-                onSimulationPhaseChange={handleSimulationPhaseChange}
-                onPresentationReady={handlePresentationReady}
-              />
-            </Suspense>
-          </div>
-        </div>
-      ) : null}
-    </section>
-  );
-}
-
 export function WinnersRoom({
+  children,
   activeRoundId = "",
   winnerRevealData,
   winnerRevealIssue,
@@ -709,12 +548,6 @@ export function WinnersRoom({
     : roundOptions.find((option) => option.id === latestRevealedRoundId) ||
       roundOptions[0] ||
       null;
-  const showFinalDrawControl = Boolean(
-    winnerRevealNetwork === "mainnet"
-    && canViewFinalDraw
-    && activeRoundId === "final"
-    && finalDraw?.id === "final"
-  );
   const selectedWinnerRevealData = useMemo(() => {
     const selectedRoundId = String(selectedRound?.id || "").trim();
     if (!selectedRoundId) return winnerRevealData;
@@ -1078,6 +911,7 @@ export function WinnersRoom({
             </section>
           ) : null}
           <section className="winner-stage-board" aria-label={t("winnerReveal.listAria")}>
+            {revealStarted && children}
             {finalPresentationPreview ? (
               <section className="winner-final-presentation-notice" aria-label={t("winnerReveal.finalPresentationPreviewAria")}>
                 <span>
@@ -1156,20 +990,6 @@ export function WinnersRoom({
           <p className="winner-stage-issue">{mediaIssue || winnerRevealIssue}</p>
         ) : null}
       </div>
-
-      {showFinalDrawControl ? (
-        <section className="winner-final-draw-region">
-          <div className="winner-final-draw-zone">
-            <WinnersFinalDrawControl
-              activeDraw={finalDraw}
-              canSwitchNetwork={canSwitchDrawNetwork}
-              hasOfficialResult={selectedRoundHasWinners}
-              onPresentationPreview={showFinalPresentation}
-              onPresentationReset={resetFinalPresentation}
-            />
-          </div>
-        </section>
-      ) : null}
 
     </section>
   );
